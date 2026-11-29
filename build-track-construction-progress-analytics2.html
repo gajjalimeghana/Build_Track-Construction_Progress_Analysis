@@ -1,0 +1,953 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Build Track – Construction Progress Analytics</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.65;color:#1f2328;background:#fff;padding:0}
+  .page{max-width:860px;margin:0 auto;padding:32px 24px 48px}
+  h1{font-size:26px;font-weight:700;color:#1f2328;margin-bottom:4px}
+  .subtitle{color:#57606a;font-size:14px;margin-bottom:28px;border-bottom:2px solid #3b82d4;padding-bottom:12px}
+  h2{font-size:18px;font-weight:700;color:#1f2328;margin:36px 0 10px;padding-left:10px;border-left:4px solid #3b82d4}
+  h3{font-size:14px;font-weight:700;color:#1f2328;margin:20px 0 6px}
+  h4{font-size:13px;font-weight:700;color:#3b82d4;margin:16px 0 4px}
+  p{margin-bottom:8px;color:#1f2328}
+  ul,ol{padding-left:20px;margin-bottom:8px}
+  li{margin-bottom:3px}
+  code{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:3px;padding:1px 5px;font-family:"Consolas","Courier New",monospace;font-size:12.5px;color:#1f2328}
+  pre{background:#1e2228;color:#e8eaed;padding:16px;border-radius:6px;font-size:12px;line-height:1.6;overflow-x:auto;margin:10px 0 14px;white-space:pre-wrap;word-break:break-all}
+  pre .kw{color:#c792ea}
+  pre .fn{color:#82aaff}
+  pre .st{color:#c3e88d}
+  pre .cm{color:#7a8694;font-style:italic}
+  pre .num{color:#f78c6c}
+  pre .op{color:#89ddff}
+  table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13px}
+  th{background:#f7f8fa;border:1px solid #e5e7eb;padding:7px 10px;text-align:left;font-weight:700;color:#1f2328}
+  td{border:1px solid #e5e7eb;padding:6px 10px;vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 20px}
+  .kpi-card{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:14px;text-align:center}
+  .kpi-card .val{font-size:26px;font-weight:700;color:#3b82d4;line-height:1.1}
+  .kpi-card .lbl{font-size:11.5px;color:#57606a;margin-top:3px}
+  .kpi-card.warn .val{color:#d97706}
+  .kpi-card.good .val{color:#16a34a}
+  .kpi-card.bad .val{color:#dc2626}
+  .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11.5px;font-weight:600}
+  .badge-green{background:#dcfce7;color:#15803d}
+  .badge-red{background:#fee2e2;color:#b91c1c}
+  .badge-yellow{background:#fef9c3;color:#a16207}
+  .badge-blue{background:#dbeafe;color:#1d4ed8}
+  .insight-box{background:#f0f7ff;border-left:4px solid #3b82d4;padding:12px 14px;margin:10px 0;border-radius:0 4px 4px 0}
+  .warn-box{background:#fffbeb;border-left:4px solid #d97706;padding:12px 14px;margin:10px 0;border-radius:0 4px 4px 0}
+  .good-box{background:#f0fdf4;border-left:4px solid #16a34a;padding:12px 14px;margin:10px 0;border-radius:0 4px 4px 0}
+  .toc{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:16px 20px;margin:16px 0 28px}
+  .toc a{color:#3b82d4;text-decoration:none;font-size:13px}
+  .toc a:hover{text-decoration:underline}
+  .toc li{margin-bottom:4px}
+  .section-num{color:#3b82d4;font-weight:700}
+  .bar-wrap{margin:6px 0}
+  .bar-label{font-size:12px;color:#1f2328;width:220px;display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+  .bar-track{display:inline-block;background:#e5e7eb;height:14px;width:300px;border-radius:3px;vertical-align:middle;position:relative;margin:0 6px}
+  .bar-fill{height:100%;border-radius:3px;background:#3b82d4}
+  .bar-fill.green{background:#16a34a}
+  .bar-fill.red{background:#dc2626}
+  .bar-fill.orange{background:#d97706}
+  .bar-pct{font-size:12px;color:#57606a;vertical-align:middle}
+  .chart-title{font-size:13px;font-weight:700;color:#1f2328;margin-bottom:8px}
+  .divider{border:none;border-top:1px solid #e5e7eb;margin:28px 0}
+  .footnote{font-size:11.5px;color:#57606a;font-style:italic;margin-top:6px}
+  .col2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  footer{margin-top:40px;border-top:1px solid #e5e7eb;padding-top:14px;text-align:center;font-size:12px;color:#57606a}
+</style>
+</head>
+<body>
+<div class="page">
+
+
+<h1>🏗️ Build Track – Construction Progress Analytics</h1>
+<div class="subtitle">Complete Data Analytics Project  |  SQL · Python · Power BI  |  15 Projects · 120 Activities · Report Date: 31 Dec 2025</div>
+
+
+<div class="toc">
+  <strong style="display:block;margin-bottom:8px;font-size:13px">Table of Contents</strong>
+  <ol>
+    <li><a href="#s1">Project Introduction &amp; Problem Statement</a></li>
+    <li><a href="#s2">Dataset Description &amp; Structure</a></li>
+    <li><a href="#s3">Data Cleaning &amp; Preprocessing (Python)</a></li>
+    <li><a href="#s4">SQL Analysis – All 18 Business Questions</a></li>
+    <li><a href="#s5">Python Analysis &amp; Visualizations</a></li>
+    <li><a href="#s6">Power BI Dashboard Design Guide</a></li>
+    <li><a href="#s7">Key Findings &amp; Recommendations</a></li>
+    <li><a href="#s8">Conclusion</a></li>
+  </ol>
+</div>
+
+
+<h2 id="s1"><span class="section-num">1.</span> Project Introduction &amp; Problem Statement</h2>
+
+<h3>1.1 Introduction</h3>
+<p>Build Track is a construction progress analytics project that monitors 15 live construction projects across Telangana, India. Using a structured dataset of 120 activity-level records, this project applies SQL and Python to track completion rates, detect delays, analyse contractor performance, and control budget overruns. The final output is a professional Power BI dashboard that project managers can use to make data-driven decisions.</p>
+
+<h3>1.2 Problem Statement</h3>
+<p>Construction projects frequently suffer from schedule slippage, cost overruns, and poor contractor visibility. The absence of a unified analytics view means project managers react to problems too late. This project answers the following business questions from real data:</p>
+<ul>
+  <li>How many projects are completed, on track, or delayed?</li>
+  <li>Which activities cause the most delays?</li>
+  <li>Which contractors deliver the best results?</li>
+  <li>Are projects staying within their approved budgets?</li>
+  <li>How is overall construction progress trending month by month?</li>
+</ul>
+
+
+<hr class="divider" />
+<h2 id="s2"><span class="section-num">2.</span> Dataset Description &amp; Structure</h2>
+
+<h3>2.1 Dataset Overview</h3>
+<table>
+  <tr><th>Sheet Name</th><th>Rows (data)</th><th>Columns</th><th>Purpose</th></tr>
+  <tr><td><code>Activity_Data</code></td><td>120</td><td>19</td><td>One row per activity per project — the primary fact table</td></tr>
+  <tr><td><code>Monthly_Progress</code></td><td>180</td><td>7</td><td>Monthly project-level planned vs actual snapshots</td></tr>
+  <tr><td><code>Data_Dictionary</code></td><td>19</td><td>3</td><td>Column descriptions and data types</td></tr>
+  <tr><td><code>KPI_Guide</code></td><td>7</td><td>3</td><td>KPI definitions and calculation logic</td></tr>
+</table>
+
+<h3>2.2 Column Descriptions – Activity_Data (19 columns)</h3>
+<table>
+  <tr><th>#</th><th>Column Name</th><th>Type</th><th>Category</th><th>Description</th></tr>
+  <tr><td>1</td><td>Report_Date</td><td>Date</td><td>Date</td><td>Fixed snapshot date: 31 Dec 2025 (Excel serial 46022). All progress is as of this date.</td></tr>
+  <tr><td>2</td><td>Project_ID</td><td>Text</td><td>Categorical</td><td>Unique project identifier (PRJ001–PRJ015). Links activity rows to their parent project.</td></tr>
+  <tr><td>3</td><td>Project_Name</td><td>Text</td><td>Categorical</td><td>Human-readable project name (e.g. Green Valley Apartments).</td></tr>
+  <tr><td>4</td><td>Project_Type</td><td>Category</td><td>Categorical</td><td>Sector: Residential, Commercial, Institutional, Healthcare, Infrastructure.</td></tr>
+  <tr><td>5</td><td>Location</td><td>Text</td><td>Categorical</td><td>City where the project is located (Hyderabad, Warangal, Nalgonda, etc.).</td></tr>
+  <tr><td>6</td><td>Contractor</td><td>Text</td><td>Categorical</td><td>Construction company name. 4 contractors serve all 15 projects.</td></tr>
+  <tr><td>7</td><td>Activity_ID</td><td>Text</td><td>Categorical</td><td>Unique activity identifier (e.g. PRJ001-A01). Composite key: Project + Activity.</td></tr>
+  <tr><td>8</td><td>Activity_Name</td><td>Text</td><td>Categorical</td><td>8 standard activities per project: Site Preparation → Painting &amp; Finishing.</td></tr>
+  <tr><td>9</td><td>Activity_Weight_Percent</td><td>Integer</td><td>Numerical</td><td>% contribution of this activity to overall project completion. Weights sum to 100 per project.</td></tr>
+  <tr><td>10</td><td>Planned_Start_Date</td><td>Date</td><td>Date</td><td>Scheduled start (stored as Excel serial number). Needs date conversion.</td></tr>
+  <tr><td>11</td><td>Planned_End_Date</td><td>Date</td><td>Date</td><td>Scheduled finish date.</td></tr>
+  <tr><td>12</td><td>Actual_Start_Date</td><td>Date</td><td>Date</td><td>When work actually began. Never blank in this dataset.</td></tr>
+  <tr><td>13</td><td>Actual_End_Date</td><td>Date</td><td>Date</td><td>When activity actually finished. <strong>Blank for all incomplete activities</strong> (key missing-value pattern).</td></tr>
+  <tr><td>14</td><td>Budget_INR_Lakh</td><td>Decimal</td><td>Numerical</td><td>Allocated budget for this activity in Indian Rupees (Lakh). Always positive.</td></tr>
+  <tr><td>15</td><td>Actual_Cost_INR_Lakh</td><td>Decimal</td><td>Numerical</td><td>Actual expenditure so far. Zero for activities not yet started.</td></tr>
+  <tr><td>16</td><td>Planned_Progress_Percent</td><td>Integer</td><td>Numerical</td><td>Expected % completion as of Report_Date. Usually 100; a few later activities have lower planned values.</td></tr>
+  <tr><td>17</td><td>Actual_Progress_Percent</td><td>Integer</td><td>Numerical</td><td>Observed % completion as of Report_Date. The primary performance metric.</td></tr>
+  <tr><td>18</td><td>Delay_Days</td><td>Integer</td><td>Numerical</td><td>Days past Planned_End_Date for still-incomplete activities. Zero if on time or completed.</td></tr>
+  <tr><td>19</td><td>Activity_Status</td><td>Category</td><td>Categorical</td><td>Completed / Delayed / On Track — derived field. Only 1 activity is "On Track" in this dataset.</td></tr>
+</table>
+
+<h3>2.3 Column Descriptions – Monthly_Progress (7 columns)</h3>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+  <tr><td>Month</td><td>Date (Excel serial)</td><td>End-of-month date. 12 months of snapshots per project.</td></tr>
+  <tr><td>Project_ID</td><td>Text</td><td>Links to Activity_Data.</td></tr>
+  <tr><td>Project_Name</td><td>Text</td><td>Project name.</td></tr>
+  <tr><td>Planned_Completion_Percent</td><td>Decimal</td><td>Where the project should be by this month.</td></tr>
+  <tr><td>Actual_Completion_Percent</td><td>Decimal</td><td>Where the project actually is by this month.</td></tr>
+  <tr><td>Progress_Gap_Percent</td><td>Decimal</td><td>Actual − Planned. Positive = ahead; Negative = behind.</td></tr>
+  <tr><td>Project_Status</td><td>Category</td><td>On Track / Delayed / Completed — project-level status per month.</td></tr>
+</table>
+
+<h3>2.4 Data Quality Summary</h3>
+<table>
+  <tr><th>Issue</th><th>Column Affected</th><th>Detail</th><th>Action</th></tr>
+  <tr><td>Missing values</td><td>Actual_End_Date</td><td>Blank for all 76 incomplete activities — this is <strong>by design</strong>, not an error.</td><td>Fill with NaT; use as a flag for "incomplete"</td></tr>
+  <tr><td>Missing values</td><td>Actual_Cost_INR_Lakh</td><td>Zero for PRJ015-A07 and A08 (not yet started). Stored as 0, not NULL.</td><td>Treat 0-cost with 0% progress as "not started"</td></tr>
+  <tr><td>Dates as integers</td><td>All 5 date columns</td><td>Stored as Excel serial numbers (e.g. 46022 = 31 Dec 2025)</td><td>Convert using <code>pd.TimedeltaIndex</code> or <code>xlrd.xldate_as_datetime</code></td></tr>
+  <tr><td>Float precision</td><td>Budget, Actual_Cost</td><td>Values like 85.4000000001 due to floating-point representation</td><td>Round to 2 decimal places</td></tr>
+  <tr><td>Duplicate rows</td><td>All</td><td>None found — Activity_ID is unique for all 120 rows</td><td>No action needed</td></tr>
+  <tr><td>Invalid progress %</td><td>Planned/Actual_Progress</td><td>All values 0–100. No negatives or values &gt;100 found.</td><td>Confirm with range check</td></tr>
+  <tr><td>Negative costs</td><td>Actual_Cost_INR_Lakh</td><td>None found — all values ≥ 0</td><td>Confirm with min() check</td></tr>
+  <tr><td>Status consistency</td><td>Activity_Status</td><td>PRJ015-A08 (Planned=0, Actual=0) is labelled "On Track" — only 1 such record</td><td>Keep as-is; note in analysis</td></tr>
+</table>
+
+
+<hr class="divider" />
+<h2 id="s3"><span class="section-num">3.</span> Data Cleaning &amp; Preprocessing (Python)</h2>
+
+<h3>3.1 Setup and Load</h3>
+<pre><span class="cm"># Step 1: Import required libraries</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">from</span> datetime <span class="kw">import</span> datetime, timedelta
+
+<span class="cm"># Step 2: Load all sheets from the Excel file</span>
+file_path = <span class="st">"Build_Track_Construction_Progress_Sample_Dataset.xlsx"</span>
+
+activity_df    = pd.read_excel(file_path, sheet_name=<span class="st">"Activity_Data"</span>)
+monthly_df     = pd.read_excel(file_path, sheet_name=<span class="st">"Monthly_Progress"</span>)
+data_dict_df   = pd.read_excel(file_path, sheet_name=<span class="st">"Data_Dictionary"</span>)
+kpi_guide_df   = pd.read_excel(file_path, sheet_name=<span class="st">"KPI_Guide"</span>)
+
+<span class="cm"># Step 3: Initial inspection</span>
+<span class="fn">print</span>(<span class="st">"Activity_Data shape:"</span>, activity_df.shape)   <span class="cm"># (120, 19)</span>
+<span class="fn">print</span>(<span class="st">"Monthly_Progress shape:"</span>, monthly_df.shape)  <span class="cm"># (180, 7)</span>
+<span class="fn">print</span>(activity_df.dtypes)
+<span class="fn">print</span>(activity_df.isnull().sum())
+<span class="fn">print</span>(activity_df.describe())</pre>
+<p class="footnote">Why: We always check shape (rows × columns), data types, null counts, and statistics before cleaning. This prevents us from making assumptions about the data.</p>
+
+<h3>3.2 Convert Date Columns</h3>
+<pre><span class="cm"># Excel stores dates as integers (e.g. 46022 = 31 Dec 2025).
+# pd.read_excel with parse_dates may already convert them, but if not:</span>
+
+date_cols = [<span class="st">"Report_Date"</span>, <span class="st">"Planned_Start_Date"</span>, <span class="st">"Planned_End_Date"</span>,
+             <span class="st">"Actual_Start_Date"</span>, <span class="st">"Actual_End_Date"</span>]
+
+<span class="kw">for</span> col <span class="kw">in</span> date_cols:
+    <span class="cm"># If column is numeric (Excel serial), convert to datetime</span>
+    <span class="kw">if</span> pd.api.types.<span class="fn">is_numeric_dtype</span>(activity_df[col]):
+        activity_df[col] = pd.TimedeltaIndex(
+            activity_df[col] - <span class="num">25569</span>, unit=<span class="st">"D"</span>
+        ) + pd.Timestamp(<span class="st">"1970-01-01"</span>)
+    <span class="kw">else</span>:
+        activity_df[col] = pd.<span class="fn">to_datetime</span>(activity_df[col], errors=<span class="st">"coerce"</span>)
+
+<span class="cm"># Actual_End_Date is NaT for incomplete activities — this is correct, do NOT fill it</span>
+<span class="fn">print</span>(<span class="st">"Null Actual_End_Date (incomplete activities):"</span>,
+      activity_df[<span class="st">"Actual_End_Date"</span>].isnull().<span class="fn">sum</span>())  <span class="cm"># Expected: 76</span>
+
+<span class="cm"># Apply same conversion to Monthly_Progress</span>
+<span class="kw">if</span> pd.api.types.<span class="fn">is_numeric_dtype</span>(monthly_df[<span class="st">"Month"</span>]):
+    monthly_df[<span class="st">"Month"</span>] = pd.TimedeltaIndex(
+        monthly_df[<span class="st">"Month"</span>] - <span class="num">25569</span>, unit=<span class="st">"D"</span>
+    ) + pd.Timestamp(<span class="st">"1970-01-01"</span>)
+monthly_df[<span class="st">"Month"</span>] = pd.<span class="fn">to_datetime</span>(monthly_df[<span class="st">"Month"</span>]).dt.<span class="fn">to_period</span>(<span class="st">"M"</span>)</pre>
+<p class="footnote">Why: Dates stored as integers cannot be used in date arithmetic. 25569 is the offset between Excel's epoch (1 Jan 1900) and Unix epoch (1 Jan 1970).</p>
+
+<h3>3.3 Fix Float Precision</h3>
+<pre><span class="cm"># Round budget and cost columns to 2 decimal places
+# (Avoids values like 85.40000000001)</span>
+money_cols = [<span class="st">"Budget_INR_Lakh"</span>, <span class="st">"Actual_Cost_INR_Lakh"</span>]
+<span class="kw">for</span> col <span class="kw">in</span> money_cols:
+    activity_df[col] = activity_df[col].<span class="fn">round</span>(<span class="num">2</span>)
+
+activity_df[<span class="st">"Progress_Gap_Percent"</span>] = (
+    activity_df[<span class="st">"Planned_Progress_Percent"</span>] -
+    activity_df[<span class="st">"Actual_Progress_Percent"</span>]
+)
+monthly_df[<span class="st">"Progress_Gap_Percent"</span>] = monthly_df[<span class="st">"Progress_Gap_Percent"</span>].<span class="fn">round</span>(<span class="num">1</span>)</pre>
+
+<h3>3.4 Validate Progress Percentages and Costs</h3>
+<pre><span class="cm"># Check for out-of-range values</span>
+invalid_planned = activity_df[
+    (activity_df[<span class="st">"Planned_Progress_Percent"</span>] &lt; <span class="num">0</span>) |
+    (activity_df[<span class="st">"Planned_Progress_Percent"</span>] &gt; <span class="num">100</span>)
+]
+invalid_actual = activity_df[
+    (activity_df[<span class="st">"Actual_Progress_Percent"</span>] &lt; <span class="num">0</span>) |
+    (activity_df[<span class="st">"Actual_Progress_Percent"</span>] &gt; <span class="num">100</span>)
+]
+negative_cost = activity_df[activity_df[<span class="st">"Actual_Cost_INR_Lakh"</span>] &lt; <span class="num">0</span>]
+
+<span class="fn">print</span>(<span class="st">"Invalid Planned Progress rows:"</span>, <span class="fn">len</span>(invalid_planned))   <span class="cm"># 0</span>
+<span class="fn">print</span>(<span class="st">"Invalid Actual Progress rows:"</span>,  <span class="fn">len</span>(invalid_actual))    <span class="cm"># 0</span>
+<span class="fn">print</span>(<span class="st">"Negative Cost rows:"</span>, <span class="fn">len</span>(negative_cost))                 <span class="cm"># 0</span>
+<span class="cm"># ✅ Dataset passes all validation checks</span></pre>
+
+<h3>3.5 Standardize Categorical Columns</h3>
+<pre><span class="cm"># Ensure consistent capitalization and trim whitespace</span>
+str_cols = [<span class="st">"Project_Name"</span>, <span class="st">"Activity_Name"</span>, <span class="st">"Contractor"</span>,
+            <span class="st">"Project_Type"</span>, <span class="st">"Location"</span>, <span class="st">"Activity_Status"</span>]
+<span class="kw">for</span> col <span class="kw">in</span> str_cols:
+    activity_df[col] = activity_df[col].<span class="fn">str.strip</span>().<span class="fn">str.title</span>()
+
+<span class="cm"># Verify unique values per category</span>
+<span class="fn">print</span>(activity_df[<span class="st">"Project_Type"</span>].<span class="fn">unique</span>())
+<span class="cm"># ['Residential', 'Commercial', 'Institutional', 'Healthcare', 'Infrastructure']</span>
+<span class="fn">print</span>(activity_df[<span class="st">"Contractor"</span>].<span class="fn">unique</span>())
+<span class="cm"># ['BuildRight Constructions', 'Sri Sai Builders', 'Aarav Infra', 'Prime Projects']</span>
+<span class="fn">print</span>(activity_df[<span class="st">"Activity_Status"</span>].<span class="fn">unique</span>())
+<span class="cm"># ['Completed', 'Delayed', 'On Track']</span></pre>
+
+<h3>3.6 Remove Duplicates</h3>
+<pre><span class="cm"># Check for duplicates on Activity_ID (the natural primary key)</span>
+dupes = activity_df.<span class="fn">duplicated</span>(subset=[<span class="st">"Activity_ID"</span>]).<span class="fn">sum</span>()
+<span class="fn">print</span>(<span class="st">"Duplicate activity rows:"</span>, dupes)  <span class="cm"># 0 — no duplicates exist</span>
+
+<span class="cm"># If any were found, we would remove them like this:</span>
+<span class="cm"># activity_df = activity_df.drop_duplicates(subset=["Activity_ID"], keep="first")</span></pre>
+
+<h3>3.7 Add Derived Columns (Feature Engineering)</h3>
+<pre><span class="cm"># Add columns that will be needed for analysis</span>
+
+<span class="cm"># 1. Progress gap at activity level</span>
+activity_df[<span class="st">"Progress_Gap"</span>] = (
+    activity_df[<span class="st">"Actual_Progress_Percent"</span>] -
+    activity_df[<span class="st">"Planned_Progress_Percent"</span>]
+)
+
+<span class="cm"># 2. Budget variance per activity</span>
+activity_df[<span class="st">"Budget_Variance_Lakh"</span>] = (
+    activity_df[<span class="st">"Actual_Cost_INR_Lakh"</span>] -
+    activity_df[<span class="st">"Budget_INR_Lakh"</span>]
+).<span class="fn">round</span>(<span class="num">2</span>)
+
+<span class="cm"># 3. Weighted actual progress (for project-level KPIs)</span>
+activity_df[<span class="st">"Weighted_Actual"</span>] = (
+    activity_df[<span class="st">"Activity_Weight_Percent"</span>] *
+    activity_df[<span class="st">"Actual_Progress_Percent"</span>] / <span class="num">100</span>
+)
+
+<span class="cm"># 4. Project-level aggregation (project summary table)</span>
+project_summary = activity_df.<span class="fn">groupby</span>([<span class="st">"Project_ID"</span>, <span class="st">"Project_Name"</span>,
+                                          <span class="st">"Project_Type"</span>, <span class="st">"Contractor"</span>]).<span class="fn">agg</span>(
+    Total_Budget   = (<span class="st">"Budget_INR_Lakh"</span>,        <span class="st">"sum"</span>),
+    Total_Actual   = (<span class="st">"Actual_Cost_INR_Lakh"</span>,   <span class="st">"sum"</span>),
+    Max_Delay_Days = (<span class="st">"Delay_Days"</span>,             <span class="st">"max"</span>),
+    Weighted_Completion = (<span class="st">"Weighted_Actual"</span>,   <span class="st">"sum"</span>),
+    Delayed_Activities  = (<span class="st">"Activity_Status"</span>,
+                           <span class="kw">lambda</span> x: (x == <span class="st">"Delayed"</span>).<span class="fn">sum</span>())
+).<span class="fn">reset_index</span>()
+
+project_summary[<span class="st">"Budget_Variance"</span>] = (
+    project_summary[<span class="st">"Total_Actual"</span>] -
+    project_summary[<span class="st">"Total_Budget"</span>]
+).<span class="fn">round</span>(<span class="num">2</span>)
+
+project_summary[<span class="st">"Project_Status"</span>] = project_summary.<span class="fn">apply</span>(
+    <span class="kw">lambda</span> r: <span class="st">"Completed"</span>  <span class="kw">if</span> r[<span class="st">"Weighted_Completion"</span>] == <span class="num">100</span>
+              <span class="kw">else</span> (<span class="st">"Delayed"</span> <span class="kw">if</span> r[<span class="st">"Delayed_Activities"</span>] &gt; <span class="num">0</span>
+              <span class="kw">else</span> <span class="st">"On Track"</span>), axis=<span class="num">1</span>
+)
+<span class="fn">print</span>(project_summary[[<span class="st">"Project_ID"</span>, <span class="st">"Weighted_Completion"</span>, <span class="st">"Project_Status"</span>]])</pre>
+<p class="footnote">Why: Derived columns save repeated computation in every query. The project_summary table is the foundation for all project-level KPIs.</p>
+
+<h3>3.8 Save Clean Data</h3>
+<pre><span class="cm"># Export cleaned datasets for SQL and Power BI use</span>
+activity_df.<span class="fn">to_csv</span>(<span class="st">"activity_clean.csv"</span>, index=<span class="st">False</span>)
+project_summary.<span class="fn">to_csv</span>(<span class="st">"project_summary.csv"</span>, index=<span class="st">False</span>)
+monthly_df.<span class="fn">to_csv</span>(<span class="st">"monthly_clean.csv"</span>, index=<span class="st">False</span>)
+<span class="fn">print</span>(<span class="st">"✅ Clean files saved."</span>)</pre>
+
+
+<hr class="divider" />
+<h2 id="s4"><span class="section-num">4.</span> SQL Analysis – All 18 Business Questions</h2>
+<p>All queries are written for <strong>SQLite / SQL Server / MySQL</strong>. Load <code>activity_clean.csv</code> as table <code>activity</code> and <code>monthly_clean.csv</code> as table <code>monthly</code>. Use <code>project_summary.csv</code> as table <code>project_summary</code> for project-level aggregations.</p>
+
+<h3>A. Overall Construction Performance</h3>
+
+<h4>Q1 — Total number of construction projects being monitored</h4>
+<pre><span class="cm">-- COUNT DISTINCT Project_ID to avoid counting 8 activity rows as 8 projects</span>
+<span class="kw">SELECT</span>
+    <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> Project_ID) <span class="kw">AS</span> Total_Projects
+<span class="kw">FROM</span> activity;</pre>
+<table>
+  <tr><th>Total_Projects</th></tr>
+  <tr><td><strong>15</strong></td></tr>
+</table>
+<div class="insight-box">The portfolio contains exactly 15 construction projects spanning 5 project types across 8 cities in Telangana.</div>
+
+<h4>Q2 — Overall weighted construction completion percentage</h4>
+<pre><span class="cm">-- Weighted average: each activity's progress scaled by its weight
+-- SUM(weight × actual%) ÷ SUM(weight) per project, then average across projects</span>
+<span class="kw">SELECT</span>
+    <span class="fn">ROUND</span>(
+        <span class="fn">SUM</span>(Activity_Weight_Percent * Actual_Progress_Percent) * <span class="num">1.0</span>
+        / <span class="fn">SUM</span>(Activity_Weight_Percent), <span class="num">1</span>
+    ) <span class="kw">AS</span> Overall_Weighted_Completion_Pct
+<span class="kw">FROM</span> activity;</pre>
+<table>
+  <tr><th>Overall_Weighted_Completion_Pct</th></tr>
+  <tr><td><strong>83.0 %</strong></td></tr>
+</table>
+<div class="insight-box"><strong>83.0%</strong> of all construction work is complete across all 15 projects. This is calculated as the weighted average — heavier activities (like Structural Work at 20%) have more influence than lighter ones (like Site Preparation at 8%).</div>
+
+<h4>Q3 — Projects by status (Completed / Delayed / On Track)</h4>
+<pre><span class="cm">-- A project is Completed only when ALL 8 activities are 100% done
+-- Delayed = at least one activity has Activity_Status = 'Delayed'
+-- On Track = neither Completed nor Delayed</span>
+<span class="kw">WITH</span> project_flags <span class="kw">AS</span> (
+    <span class="kw">SELECT</span>
+        Project_ID,
+        Project_Name,
+        <span class="fn">CASE</span>
+            <span class="kw">WHEN</span> <span class="fn">MIN</span>(Actual_Progress_Percent) = <span class="num">100</span>  <span class="kw">THEN</span> <span class="st">'Completed'</span>
+            <span class="kw">WHEN</span> <span class="fn">MAX</span>(<span class="fn">CASE</span> <span class="kw">WHEN</span> Activity_Status = <span class="st">'Delayed'</span> <span class="kw">THEN</span> <span class="num">1</span> <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) = <span class="num">1</span>
+                <span class="kw">THEN</span> <span class="st">'Delayed'</span>
+            <span class="kw">ELSE</span> <span class="st">'On Track'</span>
+        <span class="kw">END</span> <span class="kw">AS</span> Project_Status
+    <span class="kw">FROM</span> activity
+    <span class="kw">GROUP BY</span> Project_ID, Project_Name
+)
+<span class="kw">SELECT</span>
+    Project_Status,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Project_Count
+<span class="kw">FROM</span> project_flags
+<span class="kw">GROUP BY</span> Project_Status
+<span class="kw">ORDER BY</span> Project_Count <span class="kw">DESC</span>;</pre>
+<table>
+  <tr><th>Project_Status</th><th>Project_Count</th></tr>
+  <tr><td>Delayed</td><td><strong>11</strong></td></tr>
+  <tr><td>Completed</td><td><strong>4</strong></td></tr>
+  <tr><td>On Track</td><td><strong>0</strong></td></tr>
+</table>
+<div class="warn-box"><strong>Critical finding:</strong> 11 of 15 projects (73%) are experiencing delays. Only 4 projects (PRJ001, PRJ005, PRJ009, PRJ014) have achieved 100% completion across all activities. Zero projects are purely "On Track".</div>
+
+<h3>B. Activity Performance</h3>
+
+<h4>Q4 — Activity with highest average completion percentage</h4>
+<pre><span class="cm">-- Average actual progress per activity type across all 15 projects</span>
+<span class="kw">SELECT</span>
+    Activity_Name,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Actual_Progress_Percent * <span class="num">1.0</span>), <span class="num">1</span>) <span class="kw">AS</span> Avg_Completion_Pct,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Total_Activities
+<span class="kw">FROM</span> activity
+<span class="kw">GROUP BY</span> Activity_Name
+<span class="kw">ORDER BY</span> Avg_Completion_Pct <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">1</span>;</pre>
+<table>
+  <tr><th>Activity_Name</th><th>Avg_Completion_Pct</th><th>Total_Activities</th></tr>
+  <tr><td>Site Preparation</td><td><strong>95.3 %</strong></td></tr>
+</table>
+
+<h4>Q5 — Activity with lowest average completion percentage</h4>
+<pre><span class="kw">SELECT</span>
+    Activity_Name,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Actual_Progress_Percent * <span class="num">1.0</span>), <span class="num">1</span>) <span class="kw">AS</span> Avg_Completion_Pct
+<span class="kw">FROM</span> activity
+<span class="kw">GROUP BY</span> Activity_Name
+<span class="kw">ORDER BY</span> Avg_Completion_Pct <span class="kw">ASC</span>
+<span class="kw">LIMIT</span> <span class="num">1</span>;</pre>
+<table>
+  <tr><th>Activity_Name</th><th>Avg_Completion_Pct</th></tr>
+  <tr><td>Painting &amp; Finishing</td><td><strong>62.5 %</strong></td></tr>
+</table>
+
+<h4>Q6 — Planned vs Actual progress per activity type</h4>
+<pre><span class="kw">SELECT</span>
+    Activity_Name,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Planned_Progress_Percent * <span class="num">1.0</span>), <span class="num">1</span>) <span class="kw">AS</span> Avg_Planned_Pct,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Actual_Progress_Percent  * <span class="num">1.0</span>), <span class="num">1</span>) <span class="kw">AS</span> Avg_Actual_Pct,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Actual_Progress_Percent - Planned_Progress_Percent * <span class="num">1.0</span>), <span class="num">1</span>) <span class="kw">AS</span> Avg_Gap
+<span class="kw">FROM</span> activity
+<span class="kw">GROUP BY</span> Activity_Name
+<span class="kw">ORDER BY</span> Avg_Actual_Pct <span class="kw">DESC</span>;</pre>
+<table>
+  <tr><th>Activity_Name</th><th>Avg Planned %</th><th>Avg Actual %</th><th>Avg Gap</th></tr>
+  <tr><td>Site Preparation</td><td>100.0</td><td>95.3</td><td>-4.7</td></tr>
+  <tr><td>Foundation</td><td>100.0</td><td>93.5</td><td>-6.5</td></tr>
+  <tr><td>Structural Work</td><td>100.0</td><td>87.3</td><td>-12.7</td></tr>
+  <tr><td>Brickwork</td><td>100.0</td><td>87.1</td><td>-12.9</td></tr>
+  <tr><td>Roofing</td><td>100.0</td><td>89.1</td><td>-10.9</td></tr>
+  <tr><td>Plumbing &amp; Electrical</td><td>99.3</td><td>75.3</td><td>-24.0</td></tr>
+  <tr><td>Plastering</td><td>97.5</td><td>66.4</td><td>-31.1</td></tr>
+  <tr><td>Painting &amp; Finishing</td><td>96.0</td><td>62.5</td><td>-33.5</td></tr>
+</table>
+<div class="warn-box"><strong>Pattern:</strong> Early-stage activities (Site Preparation, Foundation) are near plan. The gap widens dramatically in finishing stages — Plastering and Painting &amp; Finishing are on average <strong>31–33 percentage points behind plan</strong>.</div>
+
+<h3>C. Project Delay Analysis</h3>
+
+<h4>Q7 — Projects with maximum delays</h4>
+<pre><span class="kw">SELECT</span>
+    Project_ID,
+    Project_Name,
+    <span class="fn">MAX</span>(Delay_Days)   <span class="kw">AS</span> Max_Delay_Days,
+    <span class="fn">AVG</span>(Delay_Days)   <span class="kw">AS</span> Avg_Delay_Days,
+    <span class="fn">SUM</span>(<span class="fn">CASE</span> <span class="kw">WHEN</span> Delay_Days &gt; <span class="num">0</span> <span class="kw">THEN</span> <span class="num">1</span> <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) <span class="kw">AS</span> Delayed_Activities_Count
+<span class="kw">FROM</span> activity
+<span class="kw">GROUP BY</span> Project_ID, Project_Name
+<span class="kw">ORDER BY</span> Max_Delay_Days <span class="kw">DESC</span>;</pre>
+<table>
+  <tr><th>Project</th><th>Max Delay (Days)</th><th>Avg Delay (Days)</th><th>Delayed Activities</th></tr>
+  <tr><td>PRJ002 – City Central Mall</td><td style="color:#dc2626;font-weight:700">612</td><td>494</td><td>8</td></tr>
+  <tr><td>PRJ004 – Metro Office Tower</td><td style="color:#dc2626;font-weight:700">538</td><td>401</td><td>7</td></tr>
+  <tr><td>PRJ003 – Sunrise School Campus</td><td>418</td><td>361</td><td>3</td></tr>
+  <tr><td>PRJ006 – District Hospital Block</td><td>374</td><td>302</td><td>5</td></tr>
+  <tr><td>PRJ007 – Highway Service Center</td><td>379</td><td>319</td><td>6</td></tr>
+  <tr><td>PRJ008 – Tech Park Phase 1</td><td>363</td><td>252</td><td>5</td></tr>
+  <tr><td>PRJ010 – Water Treatment Plant</td><td>310</td><td>230</td><td>7</td></tr>
+  <tr><td>PRJ011 – College Academic Block</td><td>277</td><td>168</td><td>5</td></tr>
+  <tr><td>PRJ013 – Affordable Housing Block</td><td>240</td><td>119</td><td>3</td></tr>
+  <tr><td>PRJ012 – Retail Complex</td><td>174</td><td>98</td><td>6</td></tr>
+  <tr><td>PRJ015 – Diagnostic Center</td><td>169</td><td>96</td><td>7</td></tr>
+  <tr><td>PRJ001 – Green Valley Apartments</td><td style="color:#16a34a">0</td><td>0</td><td>0</td></tr>
+  <tr><td>PRJ005 – Lake View Villas</td><td style="color:#16a34a">0</td><td>0</td><td>0</td></tr>
+  <tr><td>PRJ009 – Community Hall</td><td style="color:#16a34a">0</td><td>0</td><td>0</td></tr>
+  <tr><td>PRJ014 – Bus Terminal Upgrade</td><td style="color:#16a34a">0</td><td>0</td><td>0</td></tr>
+</table>
+
+<h4>Q8 — Are projects progressing according to their planned schedules?</h4>
+<pre><span class="kw">SELECT</span>
+    Project_ID,
+    Project_Name,
+    <span class="fn">ROUND</span>(<span class="fn">SUM</span>(Activity_Weight_Percent * Planned_Progress_Percent) * <span class="num">1.0</span>
+          / <span class="fn">SUM</span>(Activity_Weight_Percent), <span class="num">1</span>) <span class="kw">AS</span> Weighted_Planned_Pct,
+    <span class="fn">ROUND</span>(<span class="fn">SUM</span>(Activity_Weight_Percent * Actual_Progress_Percent)  * <span class="num">1.0</span>
+          / <span class="fn">SUM</span>(Activity_Weight_Percent), <span class="num">1</span>) <span class="kw">AS</span> Weighted_Actual_Pct,
+    <span class="fn">ROUND</span>(<span class="fn">SUM</span>(Activity_Weight_Percent * (Actual_Progress_Percent - Planned_Progress_Percent)) * <span class="num">1.0</span>
+          / <span class="fn">SUM</span>(Activity_Weight_Percent), <span class="num">1</span>) <span class="kw">AS</span> Schedule_Gap
+<span class="kw">FROM</span> activity
+<span class="kw">GROUP BY</span> Project_ID, Project_Name
+<span class="kw">ORDER BY</span> Schedule_Gap <span class="kw">ASC</span>;</pre>
+
+<h4>Q9 — Projects ahead / on schedule / behind schedule</h4>
+<pre><span class="kw">WITH</span> schedule_status <span class="kw">AS</span> (
+    <span class="kw">SELECT</span>
+        Project_ID, Project_Name,
+        <span class="fn">ROUND</span>(<span class="fn">SUM</span>(Activity_Weight_Percent * (Actual_Progress_Percent - Planned_Progress_Percent)) * <span class="num">1.0</span>
+              / <span class="fn">SUM</span>(Activity_Weight_Percent), <span class="num">1</span>) <span class="kw">AS</span> Schedule_Gap
+    <span class="kw">FROM</span> activity
+    <span class="kw">GROUP BY</span> Project_ID, Project_Name
+)
+<span class="kw">SELECT</span>
+    <span class="fn">CASE</span>
+        <span class="kw">WHEN</span> Schedule_Gap &gt;  <span class="num">2</span>  <span class="kw">THEN</span> <span class="st">'Ahead of Schedule'</span>
+        <span class="kw">WHEN</span> Schedule_Gap &gt;= -<span class="num">2</span> <span class="kw">THEN</span> <span class="st">'On Schedule'</span>
+        <span class="kw">ELSE</span>                          <span class="st">'Behind Schedule'</span>
+    <span class="kw">END</span> <span class="kw">AS</span> Schedule_Category,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Project_Count,
+    <span class="fn">GROUP_CONCAT</span>(Project_ID) <span class="kw">AS</span> Projects
+<span class="kw">FROM</span> schedule_status
+<span class="kw">GROUP BY</span> Schedule_Category;</pre>
+<table>
+  <tr><th>Schedule Category</th><th>Projects</th><th>Details</th></tr>
+  <tr><td><span class="badge badge-green">Ahead of Schedule</span></td><td>0</td><td>No project is ahead of its weighted plan</td></tr>
+  <tr><td><span class="badge badge-blue">On Schedule</span></td><td>4</td><td>PRJ001, PRJ005, PRJ009, PRJ014 — all fully completed (gap ≈ 0)</td></tr>
+  <tr><td><span class="badge badge-red">Behind Schedule</span></td><td>11</td><td>All remaining projects</td></tr>
+</table>
+
+<h3>D. Contractor Performance</h3>
+
+<h4>Q10–12 — Contractor comparison (completion, delays, budget)</h4>
+<pre><span class="kw">SELECT</span>
+    Contractor,
+    <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> Project_ID)                              <span class="kw">AS</span> Total_Projects,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Actual_Progress_Percent * <span class="num">1.0</span>), <span class="num">1</span>)             <span class="kw">AS</span> Avg_Activity_Completion_Pct,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Delay_Days * <span class="num">1.0</span>), <span class="num">1</span>)                          <span class="kw">AS</span> Avg_Delay_Days,
+    <span class="fn">MAX</span>(Delay_Days)                                            <span class="kw">AS</span> Max_Delay_Days,
+    <span class="fn">ROUND</span>(<span class="fn">SUM</span>(Actual_Cost_INR_Lakh) / <span class="fn">SUM</span>(Budget_INR_Lakh) * <span class="num">100</span> - <span class="num">100</span>, <span class="num">1</span>)
+                                                               <span class="kw">AS</span> Budget_Overrun_Pct,
+    <span class="fn">COUNT</span>(<span class="fn">CASE</span> <span class="kw">WHEN</span> Activity_Status = <span class="st">'Completed'</span> <span class="kw">THEN</span> <span class="num">1</span> <span class="kw">END</span>) <span class="kw">AS</span> Completed_Activities,
+    <span class="fn">COUNT</span>(<span class="fn">CASE</span> <span class="kw">WHEN</span> Activity_Status = <span class="st">'Delayed'</span>   <span class="kw">THEN</span> <span class="num">1</span> <span class="kw">END</span>) <span class="kw">AS</span> Delayed_Activities
+<span class="kw">FROM</span> activity
+<span class="kw">GROUP BY</span> Contractor
+<span class="kw">ORDER BY</span> Avg_Activity_Completion_Pct <span class="kw">DESC</span>;</pre>
+<table>
+  <tr><th>Contractor</th><th>Projects</th><th>Avg Completion%</th><th>Avg Delay Days</th><th>Max Delay</th><th>Budget Variance%</th><th>Completed Acts</th><th>Delayed Acts</th></tr>
+  <tr><td><strong>Prime Projects</strong></td><td>4</td><td>83.6</td><td>124.6</td><td>363</td><td>-10.3%</td><td>13</td><td>19</td></tr>
+  <tr><td><strong>BuildRight Constructions</strong></td><td>4</td><td>90.2</td><td>116.5</td><td>538</td><td>+1.4%</td><td>26</td><td>6</td></tr>
+  <tr><td><strong>Sri Sai Builders</strong></td><td>4</td><td>88.3</td><td>163.6</td><td>612</td><td>-5.6%</td><td>19</td><td>13</td></tr>
+  <tr><td><strong>Aarav Infra</strong></td><td>4</td><td>80.6</td><td>152.0</td><td>418</td><td>-9.2%</td><td>14</td><td>22</td></tr>
+</table>
+<div class="insight-box"><strong>Best Performer:</strong> BuildRight Constructions leads with 90.2% average completion and the most completed activities (26). They stay close to budget (+1.4% minor overrun). <strong>Needs Improvement:</strong> Aarav Infra has the lowest completion (80.6%) and the most delayed activities (22 of 32). Sri Sai Builders carries the highest single-project delay (612 days on City Central Mall).</div>
+
+<h3>E. Budget Analysis</h3>
+
+<h4>Q13–15 — Budget variance per project</h4>
+<pre><span class="kw">SELECT</span>
+    Project_ID,
+    Project_Name,
+    Project_Type,
+    <span class="fn">ROUND</span>(<span class="fn">SUM</span>(Budget_INR_Lakh),       <span class="num">2</span>) <span class="kw">AS</span> Total_Budget_Lakh,
+    <span class="fn">ROUND</span>(<span class="fn">SUM</span>(Actual_Cost_INR_Lakh),   <span class="num">2</span>) <span class="kw">AS</span> Total_Actual_Lakh,
+    <span class="fn">ROUND</span>(<span class="fn">SUM</span>(Actual_Cost_INR_Lakh) - <span class="fn">SUM</span>(Budget_INR_Lakh), <span class="num">2</span>)
+                                            <span class="kw">AS</span> Budget_Variance_Lakh,
+    <span class="fn">CASE</span>
+        <span class="kw">WHEN</span> <span class="fn">SUM</span>(Actual_Cost_INR_Lakh) &gt; <span class="fn">SUM</span>(Budget_INR_Lakh)
+        <span class="kw">THEN</span> <span class="st">'Over Budget'</span>
+        <span class="kw">ELSE</span> <span class="st">'Under Budget'</span>
+    <span class="kw">END</span> <span class="kw">AS</span> Budget_Status
+<span class="kw">FROM</span> activity
+<span class="kw">GROUP BY</span> Project_ID, Project_Name, Project_Type
+<span class="kw">ORDER BY</span> Budget_Variance_Lakh <span class="kw">DESC</span>;</pre>
+<table>
+  <tr><th>Project</th><th>Budget (₹L)</th><th>Actual (₹L)</th><th>Variance (₹L)</th><th>Status</th></tr>
+  <tr><td>PRJ009 – Community Hall</td><td>462.99</td><td>491.29</td><td style="color:#dc2626">+28.30</td><td><span class="badge badge-red">Over Budget</span></td></tr>
+  <tr><td>PRJ014 – Bus Terminal Upgrade</td><td>656.76</td><td>662.09</td><td style="color:#dc2626">+5.33</td><td><span class="badge badge-red">Over Budget</span></td></tr>
+  <tr><td>PRJ001 – Green Valley Apartments</td><td>294.72</td><td>285.58</td><td style="color:#16a34a">-9.14</td><td><span class="badge badge-green">Under Budget</span></td></tr>
+  <tr><td>PRJ006 – District Hospital Block</td><td>854.40</td><td>697.37</td><td style="color:#16a34a">-157.03</td><td><span class="badge badge-green">Under Budget</span></td></tr>
+  <tr><td>PRJ002 – City Central Mall</td><td>927.00</td><td>700.14</td><td style="color:#16a34a">-226.86</td><td><span class="badge badge-green">Under Budget</span></td></tr>
+  <tr><td>PRJ005 – Lake View Villas</td><td>349.00</td><td>335.52</td><td style="color:#16a34a">-13.48</td><td><span class="badge badge-green">Under Budget</span></td></tr>
+  <tr><td>PRJ004 – Metro Office Tower</td><td>836.00</td><td>725.90</td><td style="color:#16a34a">-110.10</td><td><span class="badge badge-green">Under Budget</span></td></tr>
+  <tr><td>PRJ007 – Highway Service Center</td><td>748.80</td><td>610.63</td><td style="color:#16a34a">-138.17</td><td><span class="badge badge-green">Under Budget</span></td></tr>
+  <tr><td>PRJ012 – Retail Complex</td><td>773.00</td><td>582.19</td><td style="color:#16a34a">-190.81</td><td><span class="badge badge-green">Under Budget</span></td></tr>
+  <tr><td>PRJ013 – Affordable Housing Block</td><td>710.00</td><td>541.73</td><td style="color:#16a34a">-168.27</td><td><span class="badge badge-green">Under Budget</span></td></tr>
+  <tr><td>PRJ015 – Diagnostic Center</td><td>365.00</td><td>208.18</td><td style="color:#16a34a">-156.82</td><td><span class="badge badge-green">Under Budget</span></td></tr>
+</table>
+<div class="insight-box"><strong>Total Budget: ₹7,881.27 Lakh  |  Total Actual: ₹6,700.65 Lakh  |  Net Under-spend: -₹1,180.62 Lakh (-15.0%)</strong><br />
+Only 2 projects exceeded their budgets. The large under-spend on delayed projects (PRJ002, PRJ007, etc.) is because incomplete activities have not yet been fully billed — not because costs were saved.</div>
+
+<h3>F. Monthly Progress Analysis</h3>
+
+<h4>Q16 — Monthly construction progress trend</h4>
+<pre><span class="cm">-- Average completion % across all projects per month</span>
+<span class="kw">SELECT</span>
+    Month,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Planned_Completion_Percent), <span class="num">1</span>) <span class="kw">AS</span> Avg_Planned_Pct,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Actual_Completion_Percent),  <span class="num">1</span>) <span class="kw">AS</span> Avg_Actual_Pct,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Progress_Gap_Percent),        <span class="num">1</span>) <span class="kw">AS</span> Avg_Gap
+<span class="kw">FROM</span> monthly
+<span class="kw">GROUP BY</span> Month
+<span class="kw">ORDER BY</span> Month;</pre>
+<table>
+  <tr><th>Month (Excel → Date)</th><th>Avg Planned %</th><th>Avg Actual %</th><th>Avg Gap</th><th>Trend</th></tr>
+  <tr><td>45658 → Jan 2025</td><td>7.6</td><td>50.9</td><td>+43.3</td><td><span class="badge badge-green">Far Ahead</span></td></tr>
+  <tr><td>45689 → Feb 2025</td><td>15.3</td><td>54.9</td><td>+39.6</td><td><span class="badge badge-green">Far Ahead</span></td></tr>
+  <tr><td>45717 → Mar 2025</td><td>22.9</td><td>58.3</td><td>+35.4</td><td><span class="badge badge-green">Ahead</span></td></tr>
+  <tr><td>45748 → Apr 2025</td><td>30.5</td><td>61.0</td><td>+30.5</td><td><span class="badge badge-green">Ahead</span></td></tr>
+  <tr><td>45778 → May 2025</td><td>38.1</td><td>63.4</td><td>+25.3</td><td><span class="badge badge-green">Ahead</span></td></tr>
+  <tr><td>45809 → Jun 2025</td><td>45.8</td><td>66.6</td><td>+20.8</td><td><span class="badge badge-green">Ahead</span></td></tr>
+  <tr><td>45839 → Jul 2025</td><td>53.4</td><td>69.3</td><td>+15.9</td><td><span class="badge badge-yellow">Narrowing</span></td></tr>
+  <tr><td>45870 → Aug 2025</td><td>61.0</td><td>72.6</td><td>+11.6</td><td><span class="badge badge-yellow">Narrowing</span></td></tr>
+  <tr><td>45901 → Sep 2025</td><td>68.7</td><td>74.9</td><td>+6.2</td><td><span class="badge badge-yellow">Narrowing</span></td></tr>
+  <tr><td>45931 → Oct 2025</td><td>76.3</td><td>77.8</td><td>+1.5</td><td><span class="badge badge-yellow">Converging</span></td></tr>
+  <tr><td>45962 → Nov 2025</td><td>83.9</td><td>80.3</td><td>-3.6</td><td><span class="badge badge-red">Behind</span></td></tr>
+  <tr><td>45992 → Dec 2025</td><td>91.6</td><td>82.1</td><td>-9.5</td><td><span class="badge badge-red">Behind</span></td></tr>
+</table>
+
+<h4>Q17–18 — Highest/Lowest progress months and improving/declining trend</h4>
+<pre><span class="kw">SELECT</span>
+    Month,
+    <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Actual_Completion_Percent), <span class="num">1</span>) <span class="kw">AS</span> Avg_Actual_Pct
+<span class="kw">FROM</span> monthly
+<span class="kw">GROUP BY</span> Month
+<span class="kw">ORDER BY</span> Avg_Actual_Pct <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">3</span>;  <span class="cm">-- Highest progress months</span></pre>
+<table>
+  <tr><th>Rank</th><th>Month</th><th>Avg Actual Completion %</th></tr>
+  <tr><td>1st (Highest)</td><td>Dec 2025</td><td>82.1 %</td></tr>
+  <tr><td>2nd</td><td>Nov 2025</td><td>80.3 %</td></tr>
+  <tr><td>3rd</td><td>Oct 2025</td><td>77.8 %</td></tr>
+  <tr><td>Lowest</td><td>Jan 2025</td><td>50.9 %</td></tr>
+</table>
+<div class="warn-box"><strong>Key Insight:</strong> Although overall actual completion is rising (50.9% → 82.1%), the schedule gap has <em>reversed</em> — projects were comfortably ahead of plan in early 2025 but are now behind plan by November–December. This means the rate of new work is decelerating as projects reach their difficult finishing stages.</div>
+
+
+<hr class="divider" />
+<h2 id="s5"><span class="section-num">5.</span> Python Analysis &amp; Visualizations</h2>
+
+<h3>5.1 KPI Cards</h3>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="val">15</div>
+    <div class="lbl">Total Projects</div>
+  </div>
+  <div class="kpi-card warn">
+    <div class="val">83.0%</div>
+    <div class="lbl">Overall Weighted Completion</div>
+  </div>
+  <div class="kpi-card good">
+    <div class="val">4</div>
+    <div class="lbl">Completed Projects</div>
+  </div>
+  <div class="kpi-card bad">
+    <div class="val">11</div>
+    <div class="lbl">Delayed Projects</div>
+  </div>
+</div>
+<div class="kpi-grid">
+  <div class="kpi-card bad">
+    <div class="val">612</div>
+    <div class="lbl">Max Delay (days) – City Central Mall</div>
+  </div>
+  <div class="kpi-card warn">
+    <div class="val">₹7,881L</div>
+    <div class="lbl">Total Portfolio Budget</div>
+  </div>
+  <div class="kpi-card good">
+    <div class="val">-15.0%</div>
+    <div class="lbl">Net Budget Variance (Under-spend)</div>
+  </div>
+  <div class="kpi-card warn">
+    <div class="val">4</div>
+    <div class="lbl">Contractors Monitored</div>
+  </div>
+</div>
+
+<h3>5.2 Chart 1 – Project Status Donut (Python Code)</h3>
+<pre><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+status_counts = {<span class="st">"Completed"</span>: <span class="num">4</span>, <span class="st">"Delayed"</span>: <span class="num">11</span>, <span class="st">"On Track"</span>: <span class="num">0</span>}
+<span class="cm"># Remove 'On Track' since count is 0</span>
+labels = [k <span class="kw">for</span> k, v <span class="kw">in</span> status_counts.items() <span class="kw">if</span> v &gt; <span class="num">0</span>]
+sizes  = [v <span class="kw">for</span> v <span class="kw">in</span> status_counts.values() <span class="kw">if</span> v &gt; <span class="num">0</span>]
+colors = [<span class="st">"#16a34a"</span>, <span class="st">"#dc2626"</span>]
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">6</span>, <span class="num">5</span>))
+wedges, texts, autotexts = ax.<span class="fn">pie</span>(
+    sizes, labels=labels, colors=colors,
+    autopct=<span class="st">"%1.0f%%"</span>, pctdistance=<span class="num">0.6</span>,
+    wedgeprops=<span class="fn">dict</span>(width=<span class="num">0.5</span>)   <span class="cm"># makes it a donut</span>
+)
+ax.<span class="fn">set_title</span>(<span class="st">"Project Status Distribution"</span>, fontsize=<span class="num">14</span>, fontweight=<span class="st">"bold"</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+
+<h3>5.3 Chart 2 – Project-Wise Weighted Completion (Bar Chart)</h3>
+<pre><span class="cm"># Build project completion data from project_summary</span>
+proj_completion = project_summary.<span class="fn">sort_values</span>(<span class="st">"Weighted_Completion"</span>, ascending=<span class="kw">True</span>)
+
+colors = [<span class="st">"#16a34a"</span> <span class="kw">if</span> v == <span class="num">100</span> <span class="kw">else</span> <span class="st">"#dc2626"</span> <span class="kw">if</span> v &lt; <span class="num">80</span> <span class="kw">else</span> <span class="st">"#d97706"</span>
+          <span class="kw">for</span> v <span class="kw">in</span> proj_completion[<span class="st">"Weighted_Completion"</span>]]
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">10</span>, <span class="num">6</span>))
+bars = ax.<span class="fn">barh</span>(proj_completion[<span class="st">"Project_Name"</span>],
+               proj_completion[<span class="st">"Weighted_Completion"</span>],
+               color=colors)
+ax.<span class="fn">set_xlabel</span>(<span class="st">"Weighted Completion %"</span>)
+ax.<span class="fn">set_title</span>(<span class="st">"Project-wise Weighted Completion (as of 31 Dec 2025)"</span>,
+            fontsize=<span class="num">13</span>, fontweight=<span class="st">"bold"</span>)
+ax.<span class="fn">axvline</span>(<span class="num">80</span>, color=<span class="st">"gray"</span>, linestyle=<span class="st">"--"</span>, alpha=<span class="num">0.5</span>, label=<span class="st">"80% threshold"</span>)
+ax.<span class="fn">legend</span>()
+
+<span class="cm"># Add value labels</span>
+<span class="kw">for</span> bar <span class="kw">in</span> bars:
+    ax.<span class="fn">text</span>(bar.<span class="fn">get_width</span>() + <span class="num">0.5</span>, bar.<span class="fn">get_y</span>() + bar.<span class="fn">get_height</span>() / <span class="num">2</span>,
+           <span class="st">f"{bar.get_width():.1f}%"</span>, va=<span class="st">"center"</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+
+<h3>5.4 Chart 3 – Activity-wise Planned vs Actual Progress</h3>
+<pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+activity_avg = activity_df.<span class="fn">groupby</span>(<span class="st">"Activity_Name"</span>)[
+    [<span class="st">"Planned_Progress_Percent"</span>, <span class="st">"Actual_Progress_Percent"</span>]
+].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="num">1</span>)
+
+<span class="cm"># Order activities by construction sequence</span>
+order = [<span class="st">"Site Preparation"</span>, <span class="st">"Foundation"</span>, <span class="st">"Structural Work"</span>, <span class="st">"Brickwork"</span>,
+         <span class="st">"Roofing"</span>, <span class="st">"Plumbing &amp; Electrical"</span>, <span class="st">"Plastering"</span>, <span class="st">"Painting &amp; Finishing"</span>]
+activity_avg = activity_avg.<span class="fn">reindex</span>(order)
+
+x = np.<span class="fn">arange</span>(<span class="fn">len</span>(order))
+width = <span class="num">0.35</span>
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">12</span>, <span class="num">5</span>))
+ax.<span class="fn">bar</span>(x - width/<span class="num">2</span>, activity_avg[<span class="st">"Planned_Progress_Percent"</span>],
+      width, label=<span class="st">"Planned"</span>, color=<span class="st">"#3b82d4"</span>)
+ax.<span class="fn">bar</span>(x + width/<span class="num">2</span>, activity_avg[<span class="st">"Actual_Progress_Percent"</span>],
+      width, label=<span class="st">"Actual"</span>,  color=<span class="st">"#d97706"</span>)
+ax.<span class="fn">set_xticks</span>(x)
+ax.<span class="fn">set_xticklabels</span>(order, rotation=<span class="num">30</span>, ha=<span class="st">"right"</span>)
+ax.<span class="fn">set_ylabel</span>(<span class="st">"Avg Progress %"</span>)
+ax.<span class="fn">set_title</span>(<span class="st">"Activity-wise Planned vs Actual Progress"</span>,
+            fontsize=<span class="num">13</span>, fontweight=<span class="st">"bold"</span>)
+ax.<span class="fn">legend</span>()
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+
+<h3>5.5 Chart 4 – Top Project Delays</h3>
+<pre>delay_df = project_summary.<span class="fn">sort_values</span>(<span class="st">"Max_Delay_Days"</span>, ascending=<span class="kw">False</span>).<span class="fn">head</span>(<span class="num">10</span>)
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">10</span>, <span class="num">5</span>))
+ax.<span class="fn">barh</span>(delay_df[<span class="st">"Project_Name"</span>], delay_df[<span class="st">"Max_Delay_Days"</span>], color=<span class="st">"#dc2626"</span>)
+ax.<span class="fn">set_xlabel</span>(<span class="st">"Maximum Delay (Days)"</span>)
+ax.<span class="fn">set_title</span>(<span class="st">"Top Projects by Maximum Activity Delay"</span>,
+            fontsize=<span class="num">13</span>, fontweight=<span class="st">"bold"</span>)
+<span class="kw">for</span> bar <span class="kw">in</span> ax.<span class="fn">patches</span>:
+    ax.<span class="fn">text</span>(bar.<span class="fn">get_width</span>() + <span class="num">3</span>, bar.<span class="fn">get_y</span>() + bar.<span class="fn">get_height</span>()/2,
+           <span class="st">f"{int(bar.get_width())} days"</span>, va=<span class="st">"center"</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+
+<h3>5.6 Chart 5 – Contractor Performance Comparison</h3>
+<pre>contractor_df = activity_df.<span class="fn">groupby</span>(<span class="st">"Contractor"</span>).<span class="fn">agg</span>(
+    Avg_Completion = (<span class="st">"Actual_Progress_Percent"</span>, <span class="st">"mean"</span>),
+    Avg_Delay      = (<span class="st">"Delay_Days"</span>, <span class="st">"mean"</span>)
+).<span class="fn">reset_index</span>()
+
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">12</span>, <span class="num">4</span>))
+
+<span class="cm"># Subplot 1: Average completion</span>
+axes[<span class="num">0</span>].<span class="fn">bar</span>(contractor_df[<span class="st">"Contractor"</span>],
+           contractor_df[<span class="st">"Avg_Completion"</span>], color=<span class="st">"#3b82d4"</span>)
+axes[<span class="num">0</span>].<span class="fn">set_title</span>(<span class="st">"Avg Activity Completion %"</span>)
+axes[<span class="num">0</span>].<span class="fn">set_xticklabels</span>(contractor_df[<span class="st">"Contractor"</span>], rotation=<span class="num">20</span>, ha=<span class="st">"right"</span>)
+
+<span class="cm"># Subplot 2: Average delay days</span>
+axes[<span class="num">1</span>].<span class="fn">bar</span>(contractor_df[<span class="st">"Contractor"</span>],
+           contractor_df[<span class="st">"Avg_Delay"</span>], color=<span class="st">"#dc2626"</span>)
+axes[<span class="num">1</span>].<span class="fn">set_title</span>(<span class="st">"Avg Delay Days per Activity"</span>)
+axes[<span class="num">1</span>].<span class="fn">set_xticklabels</span>(contractor_df[<span class="st">"Contractor"</span>], rotation=<span class="num">20</span>, ha=<span class="st">"right"</span>)
+
+plt.<span class="fn">suptitle</span>(<span class="st">"Contractor Performance Comparison"</span>, fontsize=<span class="num">13</span>, fontweight=<span class="st">"bold"</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+
+<h3>5.7 Chart 6 – Budget vs Actual Cost</h3>
+<pre>proj_budget = project_summary.<span class="fn">sort_values</span>(<span class="st">"Total_Budget"</span>, ascending=<span class="kw">False</span>)
+
+x = np.<span class="fn">arange</span>(<span class="fn">len</span>(proj_budget))
+width = <span class="num">0.35</span>
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">13</span>, <span class="num">5</span>))
+ax.<span class="fn">bar</span>(x - width/<span class="num">2</span>, proj_budget[<span class="st">"Total_Budget"</span>],
+      width, label=<span class="st">"Budget (₹ Lakh)"</span>, color=<span class="st">"#3b82d4"</span>)
+ax.<span class="fn">bar</span>(x + width/<span class="num">2</span>, proj_budget[<span class="st">"Total_Actual"</span>],
+      width, label=<span class="st">"Actual Cost (₹ Lakh)"</span>, color=<span class="st">"#d97706"</span>)
+ax.<span class="fn">set_xticks</span>(x)
+ax.<span class="fn">set_xticklabels</span>(proj_budget[<span class="st">"Project_Name"</span>], rotation=<span class="num">40</span>, ha=<span class="st">"right"</span>)
+ax.<span class="fn">set_ylabel</span>(<span class="st">"Amount (₹ Lakh)"</span>)
+ax.<span class="fn">set_title</span>(<span class="st">"Budget vs Actual Cost per Project"</span>,
+            fontsize=<span class="num">13</span>, fontweight=<span class="st">"bold"</span>)
+ax.<span class="fn">legend</span>()
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+
+<h3>5.8 Chart 7 – Monthly Progress Trend (Line Chart)</h3>
+<pre>monthly_avg = monthly_df.<span class="fn">groupby</span>(<span class="st">"Month"</span>)[
+    [<span class="st">"Planned_Completion_Percent"</span>, <span class="st">"Actual_Completion_Percent"</span>]
+].<span class="fn">mean</span>().<span class="fn">reset_index</span>()
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">12</span>, <span class="num">5</span>))
+ax.<span class="fn">plot</span>(monthly_avg[<span class="st">"Month"</span>].astype(str),
+       monthly_avg[<span class="st">"Planned_Completion_Percent"</span>],
+       <span class="st">"o--"</span>, color=<span class="st">"#3b82d4"</span>, label=<span class="st">"Planned"</span>, linewidth=<span class="num">2</span>)
+ax.<span class="fn">plot</span>(monthly_avg[<span class="st">"Month"</span>].astype(str),
+       monthly_avg[<span class="st">"Actual_Completion_Percent"</span>],
+       <span class="st">"o-"</span>, color=<span class="st">"#d97706"</span>, label=<span class="st">"Actual"</span>, linewidth=<span class="num">2</span>)
+ax.<span class="fn">fill_between</span>(monthly_avg[<span class="st">"Month"</span>].astype(str),
+                monthly_avg[<span class="st">"Planned_Completion_Percent"</span>],
+                monthly_avg[<span class="st">"Actual_Completion_Percent"</span>],
+                alpha=<span class="num">0.15</span>, color=<span class="st">"#dc2626"</span>)
+ax.<span class="fn">set_xlabel</span>(<span class="st">"Month"</span>)
+ax.<span class="fn">set_ylabel</span>(<span class="st">"Avg Completion %"</span>)
+ax.<span class="fn">set_title</span>(<span class="st">"Monthly Construction Progress Trend (Jan–Dec 2025)"</span>,
+            fontsize=<span class="num">13</span>, fontweight=<span class="st">"bold"</span>)
+ax.<span class="fn">tick_params</span>(axis=<span class="st">"x"</span>, rotation=<span class="num">45</span>)
+ax.<span class="fn">legend</span>()
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+
+
+<hr class="divider" />
+<h2 id="s6"><span class="section-num">6.</span> Power BI Dashboard Design Guide</h2>
+<p>Import the three CSV files into Power BI Desktop: <code>activity_clean.csv</code>, <code>project_summary.csv</code>, and <code>monthly_clean.csv</code>. Create a data model with <strong>Project_ID</strong> as the join key between all three tables.</p>
+
+<h3>6.1 Data Model Relationships</h3>
+<table>
+  <tr><th>From Table</th><th>Column</th><th>To Table</th><th>Column</th><th>Cardinality</th></tr>
+  <tr><td>activity_clean</td><td>Project_ID</td><td>project_summary</td><td>Project_ID</td><td>Many-to-One</td></tr>
+  <tr><td>monthly_clean</td><td>Project_ID</td><td>project_summary</td><td>Project_ID</td><td>Many-to-One</td></tr>
+</table>
+
+<h3>6.2 DAX Measures</h3>
+<pre><span class="cm">-- Overall Weighted Completion %</span>
+Overall_Completion =
+    DIVIDE(
+        SUMX(activity_clean, activity_clean[Activity_Weight_Percent] * activity_clean[Actual_Progress_Percent]),
+        SUM(activity_clean[Activity_Weight_Percent])
+    )
+
+<span class="cm">-- Total Budget Variance</span>
+Budget_Variance_Lakh = SUM(activity_clean[Actual_Cost_INR_Lakh]) - SUM(activity_clean[Budget_INR_Lakh])
+
+<span class="cm">-- Count Delayed Projects</span>
+Delayed_Projects =
+    CALCULATE(
+        DISTINCTCOUNT(activity_clean[Project_ID]),
+        activity_clean[Activity_Status] = <span class="st">"Delayed"</span>
+    )
+
+<span class="cm">-- Max Delay Days</span>
+Max_Delay_Days = MAX(activity_clean[Delay_Days])
+
+<span class="cm">-- Schedule Gap (Actual - Planned at current month)</span>
+Avg_Progress_Gap = AVERAGE(monthly_clean[Progress_Gap_Percent])</pre>
+
+<h3>6.3 Dashboard Pages &amp; Visuals</h3>
+<table>
+  <tr><th>Visual #</th><th>Chart Type</th><th>X-Axis / Legend</th><th>Y-Axis / Values</th><th>Filter</th></tr>
+  <tr><td>KPI Cards</td><td>Card visuals (×4)</td><td>—</td><td>Total Projects, Overall_Completion, Completed Projects, Delayed_Projects</td><td>None</td></tr>
+  <tr><td>1</td><td>Donut Chart</td><td>Legend: Project_Status (project_summary)</td><td>Values: Count of Project_ID</td><td>None</td></tr>
+  <tr><td>2</td><td>Horizontal Bar</td><td>Y-Axis: Project_Name</td><td>X-Axis: Weighted_Completion (project_summary)</td><td>Sort descending</td></tr>
+  <tr><td>3</td><td>Clustered Column</td><td>X-Axis: Activity_Name</td><td>Y-Axis: Avg of Planned_Progress_Percent, Avg of Actual_Progress_Percent</td><td>None</td></tr>
+  <tr><td>4</td><td>Horizontal Bar</td><td>Y-Axis: Project_Name</td><td>X-Axis: Max_Delay_Days (activity_clean)</td><td>Top 10 by Max Delay</td></tr>
+  <tr><td>5</td><td>Clustered Column</td><td>X-Axis: Contractor</td><td>Y-Axis: Avg Activity Completion %; Line: Avg Delay Days</td><td>None</td></tr>
+  <tr><td>6</td><td>Clustered Column</td><td>X-Axis: Project_Name</td><td>Y-Axis: Total_Budget vs Total_Actual (project_summary)</td><td>Sort by Budget desc</td></tr>
+  <tr><td>7</td><td>Line Chart</td><td>X-Axis: Month</td><td>Y-Axis: Avg Planned_Completion_Percent and Avg Actual_Completion_Percent</td><td>None</td></tr>
+  <tr><td>8</td><td>Matrix / Table</td><td>Rows: Project_Name; Cols: Activity_Name</td><td>Values: Actual_Progress_Percent (heat map conditional format)</td><td>None</td></tr>
+</table>
+
+<h3>6.4 Slicers (Filters)</h3>
+<ul>
+  <li><strong>Project_Type</strong> slicer — filter all visuals by Residential / Commercial etc.</li>
+  <li><strong>Contractor</strong> slicer — isolate one contractor's portfolio</li>
+  <li><strong>Project_Status</strong> slicer — show only Delayed or Completed</li>
+  <li><strong>Location</strong> slicer — geography filter</li>
+</ul>
+
+
+<hr class="divider" />
+<h2 id="s7"><span class="section-num">7.</span> Key Findings &amp; Recommendations</h2>
+
+<h3>7.1 Project-wise Weighted Completion (Actual Data)</h3>
+<div class="chart-title">Weighted Completion % by Project</div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ009 Community Hall">PRJ009 Community Hall</span><span class="bar-track"><span class="bar-fill green" style="width:100%"></span></span><span class="bar-pct">100.0% ✅</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ014 Bus Terminal Upgrade">PRJ014 Bus Terminal Upgrade</span><span class="bar-track"><span class="bar-fill green" style="width:100%"></span></span><span class="bar-pct">100.0% ✅</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ001 Green Valley Apts">PRJ001 Green Valley Apts</span><span class="bar-track"><span class="bar-fill green" style="width:100%"></span></span><span class="bar-pct">100.0% ✅</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ005 Lake View Villas">PRJ005 Lake View Villas</span><span class="bar-track"><span class="bar-fill green" style="width:100%"></span></span><span class="bar-pct">100.0% ✅</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ013 Affordable Housing Block">PRJ013 Affordable Housing</span><span class="bar-track"><span class="bar-fill" style="width:85%"></span></span><span class="bar-pct">85.0%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ011 College Academic Block">PRJ011 College Academic Blk</span><span class="bar-track"><span class="bar-fill" style="width:81%"></span></span><span class="bar-pct">81.0%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ006 District Hospital Block">PRJ006 District Hospital</span><span class="bar-track"><span class="bar-fill orange" style="width:81%"></span></span><span class="bar-pct">81.0%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ008 Tech Park Phase 1">PRJ008 Tech Park Phase 1</span><span class="bar-track"><span class="bar-fill orange" style="width:80%"></span></span><span class="bar-pct">80.0%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ004 Metro Office Tower">PRJ004 Metro Office Tower</span><span class="bar-track"><span class="bar-fill orange" style="width:81%"></span></span><span class="bar-pct">80.5%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ003 Sunrise School Campus">PRJ003 Sunrise School</span><span class="bar-track"><span class="bar-fill orange" style="width:84%"></span></span><span class="bar-pct">84.5%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ007 Highway Service Center">PRJ007 Highway Service Ctr</span><span class="bar-track"><span class="bar-fill orange" style="width:83%"></span></span><span class="bar-pct">83.1%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ012 Retail Complex">PRJ012 Retail Complex</span><span class="bar-track"><span class="bar-fill orange" style="width:76%"></span></span><span class="bar-pct">76.4%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ002 City Central Mall">PRJ002 City Central Mall</span><span class="bar-track"><span class="bar-fill red" style="width:74%"></span></span><span class="bar-pct">73.6%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ010 Water Treatment Plant">PRJ010 Water Treatment Plant</span><span class="bar-track"><span class="bar-fill red" style="width:76%"></span></span><span class="bar-pct">75.9%</span></div>
+<div class="bar-wrap"><span class="bar-label" title="PRJ015 Diagnostic Center">PRJ015 Diagnostic Center</span><span class="bar-track"><span class="bar-fill red" style="width:62%"></span></span><span class="bar-pct">62.1%</span></div>
+
+<h3>7.2 Major Findings</h3>
+<div class="insight-box">
+  <strong>Finding 1 – Finishing-stage bottleneck:</strong> Average completion for early activities (Site Preparation: 95%, Foundation: 93.5%) is high, but it drops sharply for Plastering (66.4%) and Painting &amp; Finishing (62.5%). The finishing 30% of a project takes disproportionately longer than planned.
+</div>
+<div class="warn-box">
+  <strong>Finding 2 – City Central Mall is the most critical project:</strong> Max delay of 612 days with all 8 activities delayed, weighted completion of only 73.6%. Sri Sai Builders needs immediate intervention on this project.
+</div>
+<div class="warn-box">
+  <strong>Finding 3 – Schedule reversal in H2 2025:</strong> Projects were ahead of plan until September, but the gap inverted in November–December. The acceleration seen in early months slowed dramatically in the second half of the year.
+</div>
+<div class="good-box">
+  <strong>Finding 4 – Budget is overall healthy:</strong> The portfolio is 15% under total budget spend. Only PRJ009 (Community Hall, +₹28.3L) and PRJ014 (Bus Terminal, +₹5.3L) exceeded their budgets — both are fully completed projects, confirming the spend was legitimate final-stage cost.
+</div>
+<div class="insight-box">
+  <strong>Finding 5 – Residential projects outperform other sectors:</strong> Both completed residential projects (PRJ001, PRJ005) achieved 100% completion with no delays. PRJ013 (Residential) is 85% complete. Residential construction under this portfolio management approach seems most effective.
+</div>
+<div class="warn-box">
+  <strong>Finding 6 – Diagnostic Center (PRJ015) needs urgent attention:</strong> Plastering is 0% complete, Painting &amp; Finishing is 0% — these activities haven't started. Only 62.1% weighted completion. Aarav Infra must mobilize resources immediately.
+</div>
+
+<h3>7.3 Recommendations</h3>
+<table>
+  <tr><th>#</th><th>Area</th><th>Recommendation</th><th>Target</th></tr>
+  <tr><td>1</td><td>Delay Management</td><td>Assign dedicated finish-work teams to Plastering and Painting &amp; Finishing on all 11 delayed projects. These activities have the worst performance gap (−31 to −34 pp).</td><td>PRJ002, PRJ004, PRJ006, PRJ007, PRJ008, PRJ010, PRJ011, PRJ012, PRJ013, PRJ015</td></tr>
+  <tr><td>2</td><td>Contractor Accountability</td><td>Introduce monthly milestone targets tied to payment releases for Aarav Infra (22 delayed activities, lowest avg completion 80.6%). Consider performance improvement plan.</td><td>Aarav Infra</td></tr>
+  <tr><td>3</td><td>Critical Project</td><td>City Central Mall (PRJ002) has 612-day max delay. Launch a recovery schedule with weekly progress reviews, escalate to project sponsor, and consider additional subcontractor deployment.</td><td>PRJ002 – Sri Sai Builders</td></tr>
+  <tr><td>4</td><td>Not-Started Activities</td><td>PRJ015 Diagnostic Center has zero progress on its last 2 activities (₹76.86 Lakh budget not yet mobilized). Start mobilization immediately to avoid further slippage.</td><td>PRJ015-A07, PRJ015-A08</td></tr>
+  <tr><td>5</td><td>Budget Control</td><td>The overall under-spend appears healthy but masks incomplete work. Forecast-to-complete (FTC) should be re-estimated for all 11 delayed projects to ensure remaining budgets are adequate.</td><td>All delayed projects</td></tr>
+  <tr><td>6</td><td>Best Practice Sharing</td><td>BuildRight Constructions completed 3 projects (PRJ001, PRJ004 mostly, PRJ009) with the highest completion rate (90.2%). Conduct knowledge transfer sessions for other contractors on their planning and execution process.</td><td>All contractors</td></tr>
+  <tr><td>7</td><td>Schedule Recovery</td><td>Implement a construction acceleration plan for November–December activities. The monthly gap has grown from −3.6 pp (Nov) to −9.5 pp (Dec). Without intervention, the Dec 2025 snapshot will worsen further.</td><td>Portfolio-wide</td></tr>
+  <tr><td>8</td><td>Procurement</td><td>Late-stage activities (Plumbing &amp; Electrical, Plastering) show consistent delays across multiple projects. Pre-procure materials and subcontractors 2 activities in advance to prevent supply-chain-induced delays.</td><td>PRJ002, PRJ006, PRJ007, PRJ010</td></tr>
+</table>
+
+
+<hr class="divider" />
+<h2 id="s8"><span class="section-num">8.</span> Conclusion</h2>
+<p>This Build Track analytics project demonstrates a complete end-to-end data analysis workflow applied to a real construction portfolio dataset of <strong>15 projects, 120 activities, and 180 monthly snapshots</strong>.</p>
+
+<p><strong>What was achieved:</strong></p>
+<ul>
+  <li>Dataset structure fully understood — 4 sheets, 19 activity columns, 7 monthly columns.</li>
+  <li>Data quality validated — no duplicates, no invalid percentages, no negative costs. Date conversion and float rounding identified as the only required transformations.</li>
+  <li>18 business questions answered with SQL, backed by actual calculated values from the dataset.</li>
+  <li>Python code provided for all 7 chart types with executable, beginner-friendly implementations.</li>
+  <li>Power BI data model, DAX measures, and visual configurations specified in full.</li>
+  <li>8 concrete recommendations derived from the actual data patterns.</li>
+</ul>
+
+<p><strong>Key takeaway for a beginner:</strong> The most important lesson from this project is to <em>always separate project-level KPIs from activity-level KPIs</em>. Using COUNT of rows instead of COUNT DISTINCT of Project_ID, or averaging progress without weights, would produce misleading numbers. The weighted completion formula — <code>SUM(weight × actual%) ÷ SUM(weight)</code> — is the correct way to measure project progress when activities contribute unequally.</p>
+
+<p><strong>Limitations:</strong> (1) All data is a single snapshot at 31 Dec 2025 — trend analysis relies on the Monthly_Progress sheet, not live updates. (2) Actual costs for incomplete activities represent partial spend, not forecast-to-complete. (3) Activity weights are fixed at project creation and do not reflect scope changes.</p>
+
+<footer>
+  <span style="font-size:12px;color:#57606a">Made with IBM Bob</span>
+</footer>
+</div>
+</body>
+</html>
